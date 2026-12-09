@@ -2,80 +2,67 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width,
-          initial-scale=1.0">
-
-    <title>
-        Sonalika Implements
-    </title>
-
-    <link rel="stylesheet"
-          href="{{ url_for(
-          'static',
-          filename='css/style.css') }}">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonalika Implements &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-<section class="categories">
+{% include "_navbar.html" %}
 
-    <h1>
-        Sonalika Implements
-    </h1>
+<main>
+    <section class="section categories">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#categories">Categories</a>
+            <span aria-hidden="true">/</span>
+            <span>Sonalika Implements</span>
+        </nav>
 
-
-<div class="grid">
-
-    <a href="{{ url_for(
-        'category_page',
-        category_name='LAND PREPARATION'
-    ) }}"
-       class="product-link">
-
-        <div class="card">
-            <h3>
-                LAND PREPARATION
-            </h3>
+        <div class="section-header">
+            <span class="section-eyebrow">Agricultural Machinery</span>
+            <h1 class="section-title">Sonalika Implements</h1>
+            <p class="section-subtitle">
+                Choose a stage of farming to explore rotavators, ploughs, seeders, and harvesting implements.
+            </p>
         </div>
 
-    </a>
+        <div class="category-grid">
+            <a href="{{ url_for('category_page', category_name='LAND PREPARATION') }}" class="product-link">
+                <div class="category-card">
+                    <div class="category-icon" aria-hidden="true">🚜</div>
+                    <h3>LAND PREPARATION</h3>
+                    <p>Rotavators, tillers, reversible ploughs &amp; laser levelers.</p>
+                    <span class="category-arrow">View Implements &rarr;</span>
+                </div>
+            </a>
 
-    <a href="{{ url_for(
-        'category_page',
-        category_name='SOWING & PLANTING'
-    ) }}"
-       class="product-link">
+            <a href="{{ url_for('category_page', category_name='SOWING & PLANTING') }}" class="product-link">
+                <div class="category-card">
+                    <div class="category-icon" aria-hidden="true">🌱</div>
+                    <h3>SOWING &amp; PLANTING</h3>
+                    <p>Pneumatic planters, super seeders &amp; complete harvesters.</p>
+                    <span class="category-arrow">View Implements &rarr;</span>
+                </div>
+            </a>
 
-        <div class="card">
-            <h3>
-                SOWING & PLANTING
-            </h3>
+            <a href="{{ url_for('category_page', category_name='POST HARVEST') }}" class="product-link">
+                <div class="category-card">
+                    <div class="category-icon" aria-hidden="true">🌾</div>
+                    <h3>POST HARVEST</h3>
+                    <p>Straw reapers, square balers, mulchers &amp; shred masters.</p>
+                    <span class="category-arrow">View Implements &rarr;</span>
+                </div>
+            </a>
         </div>
+    </section>
+</main>
 
-    </a>
-
-    <a href="{{ url_for(
-        'category_page',
-        category_name='POST HARVEST'
-    ) }}"
-       class="product-link">
-
-        <div class="card">
-            <h3>
-                POST HARVEST
-            </h3>
-        </div>
-
-    </a>
-
-    </div>
-
-</section>
+{% include "_footer.html" %}
 
 </body>
 </html>

@@ -1,69 +1,71 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width,
-          initial-scale=1.0">
-
-    <title>Products</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for(
-          'static',
-          filename='css/style.css') }}">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-<section class="section">
+{% include "_navbar.html" %}
 
-    <h1 class="section-title">
+<main>
+    <section class="section">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>All Products</span>
+        </nav>
 
-        Products
-
-    </h1>
-
-    <div class="grid">
-
-        {% for product in products %}
-
-        <div class="card">
-
-            <img src="{{
-            url_for(
-            'static',
-            filename=
-            'images/products/'
-            + product.image
-            ) }}"
-            alt="{{ product.name }}">
-
-            <h3>
-                {{ product.name }}
-            </h3>
-
-            <p>
-                ₹{{ product.price }}
+        <div class="section-header">
+            <span class="section-eyebrow">Complete Catalog</span>
+            <h1 class="section-title">All Products</h1>
+            <p class="section-subtitle">
+                {{ products|length }} agricultural products, implements, and smart farming solutions available.
             </p>
-
-            <p>
-                {{ product.description }}
-            </p>
-
         </div>
 
-        {% endfor %}
+        {% if products %}
+        <div class="grid">
+            {% for product in products %}
+            <article class="product-card">
+                <a href="/product/{{ product.id }}" class="product-card-media">
+                    <img src="{{ url_for('static', filename='images/products/' + product.image) }}"
+                         alt="{{ product.name }}"
+                         loading="lazy">
+                    <span class="product-category-pill">{{ product.category }}</span>
+                </a>
 
-    </div>
+                <div class="product-card-body">
+                    <a href="/product/{{ product.id }}" class="product-card-title">
+                        <h3>{{ product.name }}</h3>
+                    </a>
+                    <p class="product-card-desc">{{ product.description }}</p>
+                    <div class="product-card-price">{{ product.price }}</div>
+                </div>
 
-</section>
+                <div class="product-card-actions">
+                    <a href="/add-to-cart/{{ product.id }}" class="btn-card-primary">Add To Cart</a>
+                    <a href="/product/{{ product.id }}" class="btn-card-ghost">Details</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No products found</h3>
+            <p>Check back soon or contact our team on WhatsApp for custom equipment enquiries.</p>
+            <a href="/" class="primary-btn">Back to Home</a>
+        </div>
+        {% endif %}
+    </section>
+</main>
+
+{% include "_footer.html" %}
 
 </body>
 </html>
-```

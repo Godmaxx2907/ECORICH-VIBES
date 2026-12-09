@@ -3,97 +3,71 @@
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>
-        {{ category }}
-    </title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static',
-          filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ category }} &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
+{% include "_navbar.html" %}
 
-        <div class="logo">
-            ECO RICH VIBES
+<main>
+    <section class="section category-products">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/#categories">Categories</a>
+            <span aria-hidden="true">/</span>
+            <span>{{ category }}</span>
+        </nav>
+
+        <div class="section-header">
+            <span class="section-eyebrow">Category</span>
+            <h1 class="section-title">{{ category }}</h1>
+            <p class="section-subtitle">
+                {{ products|length }} product{% if products|length != 1 %}s{% endif %} in {{ category }}.
+            </p>
         </div>
 
-        <ul class="nav-links">
-
-            <li>
-                <a href="/">
-                    Home
-                </a>
-            </li>
-
-            <li>
-                <a href="/products">
-                    Products
-                </a>
-            </li>
-
-            <li>
-                <a href="/cart">
-                    Cart
-                </a>
-            </li>
-
-        </ul>
-
-    </nav>
-
-    <!-- Category Products -->
-    <section class="section category-products">
-
-        <h2 class="section-title">
-            {{ category }}
-        </h2>
-
+        {% if products %}
         <div class="grid">
-
             {% for product in products %}
+            <article class="product-card">
+                <a href="/product/{{ product.id }}" class="product-card-media">
+                    <img src="{{ url_for('static', filename='images/products/' + product.image) }}"
+                         alt="{{ product.name }}"
+                         loading="lazy">
+                    <span class="product-category-pill">{{ product.category }}</span>
+                </a>
 
-            <a href="/product/{{ product.id }}"
-               class="product-link">
-
-                <div class="card">
-
-                    <img src="{{ url_for(
-                        'static',
-                        filename='images/products/' +
-                        product.image
-                    ) }}"
-                    alt="{{ product.name }}">
-
-                    <h3>
-                        {{ product.name }}
-                    </h3>
-
-                    <p>
-                        {{ product.description }}
-                    </p>
-
-                    <h4>
-                        {{ product.price }}
-                    </h4>
-
+                <div class="product-card-body">
+                    <a href="/product/{{ product.id }}" class="product-card-title">
+                        <h3>{{ product.name }}</h3>
+                    </a>
+                    <p class="product-card-desc">{{ product.description }}</p>
+                    <div class="product-card-price">{{ product.price }}</div>
                 </div>
 
-            </a>
-
+                <div class="product-card-actions">
+                    <a href="/add-to-cart/{{ product.id }}" class="btn-card-primary">Add To Cart</a>
+                    <a href="/product/{{ product.id }}" class="btn-card-ghost">Details</a>
+                </div>
+            </article>
             {% endfor %}
-
         </div>
-
+        {% else %}
+        <div class="empty-state">
+            <h3>No products in "{{ category }}" yet</h3>
+            <p>Browse our full product catalog or reach out directly on WhatsApp for availability.</p>
+            <a href="/products" class="primary-btn">Browse All Products</a>
+        </div>
+        {% endif %}
     </section>
+</main>
+
+{% include "_footer.html" %}
 
 </body>
-
 </html>

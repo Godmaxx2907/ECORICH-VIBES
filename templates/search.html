@@ -1,69 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width,
-          initial-scale=1.0">
-
-    <title>Search</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for(
-          'static',
-          filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search: {{ query }} &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-    <nav class="navbar">
+{% include "_navbar.html" %}
 
-        <div class="logo">
-            ECORICH VIBES LLP
+<main>
+    <section class="section">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Search</span>
+        </nav>
+
+        <div class="section-header">
+            <span class="section-eyebrow">Search Results</span>
+            <h1 class="section-title">
+                {% if query %}Results for "{{ query }}"{% else %}Search Products{% endif %}
+            </h1>
+            <p class="section-subtitle">
+                {{ products|length }} matching product{% if products|length != 1 %}s{% endif %} found.
+            </p>
+
+            <form action="/search" method="GET" class="search-box" role="search">
+                <div class="search-input-wrap">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" name="query" value="{{ query }}" placeholder="Search products..." aria-label="Search products">
+                </div>
+                <button type="submit">Search</button>
+            </form>
         </div>
 
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-        </ul>
-
-    </nav>
-
-    <section class="section">
-
-        <h1 class="section-title">
-            Search Results for "{{ query }}"
-        </h1>
-
+        {% if products %}
         <div class="grid">
-
             {% for product in products %}
+            <article class="product-card">
+                <a href="/product/{{ product.id }}" class="product-card-media">
+                    <img src="{{ url_for('static', filename='images/products/' + product.image) }}"
+                         alt="{{ product.name }}"
+                         loading="lazy">
+                    <span class="product-category-pill">{{ product.category }}</span>
+                </a>
 
-            <a href="/product/{{ product.id }}"
-               class="product-link">
-
-                <div class="product-card">
-
-                    <img src="{{ url_for(
-                    'static',
-                    filename='images/products/'
-                    + product.image ) }}">
-
-                    <h3>{{ product.name }}</h3>
-
-                    <p>{{ product.description }}</p>
-
-                    <h4>{{ product.price }}</h4>
-
+                <div class="product-card-body">
+                    <a href="/product/{{ product.id }}" class="product-card-title">
+                        <h3>{{ product.name }}</h3>
+                    </a>
+                    <p class="product-card-desc">{{ product.description }}</p>
+                    <div class="product-card-price">{{ product.price }}</div>
                 </div>
 
-            </a>
-
+                <div class="product-card-actions">
+                    <a href="/add-to-cart/{{ product.id }}" class="btn-card-primary">Add To Cart</a>
+                    <a href="/product/{{ product.id }}" class="btn-card-ghost">Details</a>
+                </div>
+            </article>
             {% endfor %}
-
         </div>
-
+        {% else %}
+        <div class="empty-state">
+            <h3>No matching products found</h3>
+            <p>Try another keyword like "Sprayer", "Tiller", "Solar", or explore all products.</p>
+            <a href="/products" class="primary-btn">View All Products</a>
+        </div>
+        {% endif %}
     </section>
+</main>
+
+{% include "_footer.html" %}
 
 </body>
 </html>
