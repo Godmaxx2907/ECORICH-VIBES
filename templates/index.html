@@ -7,89 +7,72 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar">
+    {% include "_navbar.html" %}
 
-        <div class="logo">
-            ECORICH VIBES LLP
-        </div>
-
-        
-<ul class="nav-links">
-
-    <li>
-        <a href="/">
-            Home
-        </a>
-    </li>
-
-    <li>
-        <a href="#categories">
-            Categories
-        </a>
-    </li>
-
-    <li>
-        <a href="/products">
-            Products
-        </a>
-    </li>
-
-    <li>
-        <a href="#about">
-            About
-        </a>
-    </li>
-
-    <li>
-        <a href="#contact">
-            Contact
-        </a>
-    </li>
-
-</ul>
-
-
-
-    </nav>
-
+<main>
     <!-- Hero -->
     <section class="hero">
 
         <div class="hero-overlay">
-            <form action="/search"
-      method="GET"
-      class="search-box">
 
-    <input type="text"
-           name="query"
-           placeholder="Search products...">
+            <span class="hero-badge hero-animate hero-delay-1">
+                <span class="hero-badge-dot" aria-hidden="true"></span>
+                Sustainable Agri-Tech &amp; Implements &middot; Maharashtra
+            </span>
 
-    <button type="submit">
-        Search
-    </button>
+            <h1 class="hero-animate hero-delay-2">Modern Agricultural Solutions</h1>
 
-</form>
-
-            <h1>Modern Agricultural Solutions</h1>
-
-            <p>
+            <p class="hero-animate hero-delay-3">
                 Equipment, smart farming technology and sustainable
                 agricultural products for modern farmers.
             </p>
 
-            <div class="hero-buttons">
-                <button class="primary-btn">
-                    Explore Products
+            <form action="/search"
+                  method="GET"
+                  class="search-box hero-animate hero-delay-4"
+                  role="search">
+
+                <div class="search-input-wrap">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text"
+                           name="query"
+                           placeholder="Search sprayers, tillers, smart tech, FPO products..."
+                           aria-label="Search products">
+                </div>
+
+                <button type="submit">
+                    Search
                 </button>
 
-                <button class="secondary-btn">
+            </form>
+
+            <div class="hero-buttons hero-animate hero-delay-4">
+                <a href="/products" class="primary-btn">
+                    Explore Products
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </a>
+
+                <a href="#contact" class="secondary-btn">
                     Contact Us
-                </button>
+                </a>
+            </div>
+
+            <div class="hero-highlights hero-animate hero-delay-5" aria-label="Key offerings">
+                <span class="hero-highlight-item">Sonalika Implements</span>
+                <span class="hero-highlight-item">Smart Farming IoT</span>
+                <span class="hero-highlight-item">FPO Produce</span>
+                <span class="hero-highlight-item">WhatsApp Ordering</span>
             </div>
 
         </div>
@@ -98,244 +81,238 @@
 
 
 <!-- Categories -->
-<section class="section">
+<section id="categories" class="section">
 
-    <h2 class="section-title">
-        Explore Categories
-    </h2>
+    <div class="section-header">
+        <span class="section-eyebrow">Our Catalog</span>
+        <h2 class="section-title">
+            Explore Categories
+        </h2>
+        <p class="section-subtitle">
+            Browse modern machinery, smart farming systems, FPO produce, and training services tailored for farmers.
+        </p>
+    </div>
 
-    <div class="grid">
+    <div class="category-grid">
 
-        <a href="/category/Equipment"
-           class="product-link">
-
-            <div class="card">
-                <h3>🚜 Equipment</h3>
-                <p>
-                    Agricultural machinery
-                    & tools
-                </p>
+        <a href="/category/Equipment" class="product-link">
+            <div class="category-card">
+                <div class="category-icon" aria-hidden="true">🚜</div>
+                <h3>Equipment</h3>
+                <p>Agricultural machinery &amp; tools</p>
+                <span class="category-arrow">Explore &rarr;</span>
             </div>
-
         </a>
 
-        <a href="/category/Smart Technology"
-           class="product-link">
-
-            <div class="card">
-                <h3>🌱 Smart Technology</h3>
-                <p>
-                    IoT, sensors &
-                    smart farming
-                </p>
+        <a href="/category/Smart Technology" class="product-link">
+            <div class="category-card">
+                <div class="category-icon" aria-hidden="true">🌱</div>
+                <h3>Smart Technology</h3>
+                <p>IoT, sensors &amp; smart farming</p>
+                <span class="category-arrow">Explore &rarr;</span>
             </div>
-
         </a>
 
-        <a href="/sonalika-implements"
-           class="product-link">
-
-            <div class="card">
-                <h3>
-                    🚜 Sonalika Implements
-                </h3>
-
-                <p>
-                    Land preparation,
-                    sowing & planting,
-                    post harvest
-                </p>
+        <a href="/sonalika-implements" class="product-link">
+            <div class="category-card">
+                <div class="category-icon" aria-hidden="true">⚙️</div>
+                <h3>Sonalika Implements</h3>
+                <p>Land preparation, sowing &amp; planting, post harvest</p>
+                <span class="category-arrow">Explore &rarr;</span>
             </div>
-
         </a>
 
-        <a href="/fpo-products"
-           class="product-link">
-
-            <div class="card">
-                <h3>🌱FPO Prducts</h3>
-                <p>
-                    Farmer Produce Organisation Products
-                </p>
+        <a href="/fpo-products" class="product-link">
+            <div class="category-card">
+                <div class="category-icon" aria-hidden="true">🌾</div>
+                <h3>FPO Products</h3>
+                <p>Farmer Produce Organisation Products</p>
+                <span class="category-arrow">Explore &rarr;</span>
             </div>
-
         </a>
-        <a href="/training-consultancy"
-           class="product-link">
 
-            <div class="card">
-                <h3>🎯Training & Consultancy</h3>
-                <p>
-                    Projects,
-                    Services,
-                    Training
-                </p>
+        <a href="/training-consultancy" class="product-link">
+            <div class="category-card">
+                <div class="category-icon" aria-hidden="true">🎯</div>
+                <h3>Training &amp; Consultancy</h3>
+                <p>Projects, Services, Training</p>
+                <span class="category-arrow">Explore &rarr;</span>
             </div>
-
         </a>
 
     </div>
 
 </section>
 
-   <!-- Featured Products -->
+<!-- Featured Products -->
 <section class="section products">
 
-    <h2 class="section-title">
-        Featured Products
-    </h2>
+    <div class="section-header">
+        <span class="section-eyebrow">Popular Picks</span>
+        <h2 class="section-title">
+            Featured Products
+        </h2>
+        <p class="section-subtitle">
+            Reliable equipment, smart units, and organic FPO products ready for enquiry and order.
+        </p>
+    </div>
 
     <div class="grid">
 
         {% for product in products %}
+        <article class="product-card">
 
-        <a href="/product/{{ product.id }}"
-           class="product-link">
+            <a href="/product/{{ product.id }}" class="product-card-media">
+                <img src="{{ url_for('static', filename='images/products/' + product.image) }}"
+                     alt="{{ product.name }}"
+                     loading="lazy">
+                <span class="product-category-pill">{{ product.category }}</span>
+            </a>
 
-            <div class="product-card">
+            <div class="product-card-body">
+                <a href="/product/{{ product.id }}" class="product-card-title">
+                    <h3>{{ product.name }}</h3>
+                </a>
 
-                <img src="{{ url_for('static',
-                filename='images/products/' + product.image) }}"
-                alt="{{ product.name }}">
+                <p class="product-card-desc">{{ product.description }}</p>
 
-                <h3>{{ product.name }}</h3>
-
-                <p>{{ product.description }}</p>
-
-                <h4>{{ product.price }}</h4>
-
-                <a href="/add-to-cart/{{ product.id }}">
-
-    <button>
-        Add To Cart
-    </button>
-
-</a>
+                <div class="product-card-price">{{ product.price }}</div>
             </div>
 
-        </a>
+            <div class="product-card-actions">
+                <a href="/add-to-cart/{{ product.id }}" class="btn-card-primary">
+                    Add To Cart
+                </a>
+                <a href="/product/{{ product.id }}" class="btn-card-ghost">
+                    Details
+                </a>
+            </div>
 
+        </article>
         {% endfor %}
 
     </div>
 
-</section>
-    <!-- About -->
-    
-<section id="contact"
-         class="section contact-box">
-
-    <h2 class="section-title">
-        Contact Us
-    </h2>
-
-    <div class="card">
-
-        <h3>
-            ECORICH VIBES LLP
-        </h3>
-
-        <p>
-            📍 Malkapur, Maharashtra
-        </p>
-
-        <p>
-            📞 +91 8806288082
-        </p>
-
-        <p>
-            ✉️ support@ecorich.co.in
-        </p>
-        <p>
-    <a href="https://www.facebook.com/naphade.ashish/"
-       target="_blank"
-       style="
-       display:flex;
-       align-items:center;
-       gap:10px;
-       text-decoration:none;
-       color:#1877F2;
-       font-size:28px;
-       font-weight:600;
-       ">
-
-        <span style="font-size:38px;">
-            f
-        </span>
-
-        Ashish Naphade
-
-    </a>
-</p>
-
-        <p>
-            WhatsApp orders and
-            business enquiries
-            are available.
-        </p>
-
-    </div>
-
-</section>
-
-
-    <section class="about-section">
-
-        <h2>Why Choose ECORICH VIBES LLP?</h2>
-
-        <p>
-            We provide modern agricultural equipment,
-            smart farming technology and sustainable solutions
-            to improve farming efficiency.
-        </p>
-
-    </section>
-
-    <!-- CTA -->
-    <section class="cta">
-
-        <h2>Need Help Choosing Products?</h2>
-
-        <p>Talk to our experts instantly.</p>
-
-        <a href="https://wa.me/918806288082" target="_blank">
-            <button>
-                Order on WhatsApp
-            </button>
+    <div class="section-footer-cta">
+        <a href="/products" class="primary-btn">
+            View All Products &rarr;
         </a>
-
-    </section>
-
-<section id="about"
-         class="section about-box">
-
-    <h2 class="section-title">
-        About Us
-    </h2>
-
-    <div class="card">
-
-        <h3>
-            ECORICH VIBES LLP
-        </h3>
-
-        <p>
-            ECORICH VIBES LLP provides
-            innovative agricultural
-            equipment, smart farming
-            technology, Sonalika
-            implements and sustainable
-            farming products.
-       
-            We aim to help farmers
-            with modern, affordable
-            and reliable agricultural
-            solutions.
-        </p>
-
     </div>
 
 </section>
+
+<!-- Why Choose Us -->
+<section class="about-section">
+    <div class="about-section-inner">
+        <div class="section-header">
+            <span class="section-eyebrow">Why ECORICH</span>
+            <h2>Why Choose ECORICH VIBES LLP?</h2>
+            <p class="section-subtitle">
+                We provide modern agricultural equipment, smart farming technology and sustainable solutions to improve farming efficiency.
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3>Reliable Quality Equipment</h3>
+                <p>Field-tested sprayers, tillers, and Sonalika implements built for durability across Indian farm conditions.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/>
+                    </svg>
+                </div>
+                <h3>Smart &amp; Solar Agri-Tech</h3>
+                <p>Solar sprayers, hydroponic units, solar dryers, and cold storage solutions to lower operating costs.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                </div>
+                <h3>Direct Expert Guidance</h3>
+                <p>Fast WhatsApp ordering, FPO product sourcing, and dedicated project &amp; training consultancy.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About & Contact -->
+<section class="section">
+    <div class="info-split-grid">
+
+        <article id="about" class="info-card">
+            <span class="section-eyebrow">About Us</span>
+            <h3>ECORICH VIBES LLP</h3>
+            <p>
+                ECORICH VIBES LLP provides innovative agricultural equipment,
+                smart farming technology, Sonalika implements and sustainable
+                farming products.
+            </p>
+            <p>
+                We aim to help farmers with modern, affordable and reliable
+                agricultural solutions.
+            </p>
+        </article>
+
+        <article id="contact" class="info-card">
+            <span class="section-eyebrow">Get In Touch</span>
+            <h3>Contact Us</h3>
+            <ul class="contact-list">
+                <li class="contact-item">
+                    <span class="contact-item-icon" aria-hidden="true">📍</span>
+                    <span>Malkapur, Maharashtra</span>
+                </li>
+                <li class="contact-item">
+                    <span class="contact-item-icon" aria-hidden="true">📞</span>
+                    <a href="tel:+918806288082">+91 8806288082</a>
+                </li>
+                <li class="contact-item">
+                    <span class="contact-item-icon" aria-hidden="true">✉️</span>
+                    <a href="mailto:support@ecorich.co.in">support@ecorich.co.in</a>
+                </li>
+            </ul>
+            <a href="https://www.facebook.com/naphade.ashish/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-pill-link">
+                <span aria-hidden="true">f</span>
+                <span>Ashish Naphade</span>
+            </a>
+            <p>
+                WhatsApp orders and business enquiries are available.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+
+    <h2>Need Help Choosing Products?</h2>
+
+    <p>Talk to our experts instantly.</p>
+
+    <a href="https://wa.me/918806288082" target="_blank" rel="noopener noreferrer">
+        <button type="button">
+            Order on WhatsApp
+        </button>
+    </a>
+
+</section>
+</main>
+
+{% include "_footer.html" %}
 
 </body>
 </html>

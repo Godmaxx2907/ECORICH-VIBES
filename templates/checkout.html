@@ -1,110 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width,
-          initial-scale=1.0">
-
-    <title>Checkout</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for(
-          'static',
-          filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-    <nav class="navbar">
+{% include "_navbar.html" %}
 
-        <div class="logo">
-            ECORICH VIBES LLP
-        </div>
-
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/cart">Cart</a></li>
-        </ul>
-
-    </nav>
+<main>
+    <section class="section" style="padding-bottom: 0;">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/cart">Cart</a>
+            <span aria-hidden="true">/</span>
+            <span>Checkout</span>
+        </nav>
+    </section>
 
     <section class="checkout-container">
-
         <div class="checkout-form">
-
+            <span class="section-eyebrow">Step 1 of 1</span>
             <h2>Customer Details</h2>
+            <p class="form-helper-text">Enter your delivery details below to send your order directly on WhatsApp.</p>
 
-            <form method="POST">
+            <form method="POST" class="validated-form" novalidate>
+                <div class="form-field">
+                    <label for="checkout-name">Full Name</label>
+                    <input id="checkout-name"
+                           type="text"
+                           name="name"
+                           placeholder="e.g. Rajesh Patil"
+                           autocomplete="name"
+                           minlength="2"
+                           required>
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
 
-                <input type="text"
-                       name="name"
-                       placeholder="Full Name"
-                       required>
+                <div class="form-field">
+                    <label for="checkout-phone">Phone / WhatsApp Number</label>
+                    <input id="checkout-phone"
+                           type="tel"
+                           name="phone"
+                           placeholder="e.g. +91 9876543210"
+                           autocomplete="tel"
+                           pattern="[0-9+\-\s]{10,16}"
+                           required>
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
 
-                <input type="text"
-                       name="phone"
-                       placeholder="Phone Number"
-                       required>
+                <div class="form-field">
+                    <label for="checkout-address">Delivery Address</label>
+                    <textarea id="checkout-address"
+                              name="address"
+                              rows="4"
+                              placeholder="Village / Street, Taluka, District, PIN code"
+                              autocomplete="street-address"
+                              minlength="5"
+                              required></textarea>
+                    <span class="field-error" aria-live="polite"></span>
+                </div>
 
-                <textarea
-                    name="address"
-                    placeholder="Delivery Address"
-                    required></textarea>
-
-                <button type="submit">
+                <button type="submit" class="whatsapp-submit-btn">
                     Order on WhatsApp
                 </button>
-
             </form>
-
         </div>
 
-        <div class="order-summary">
+        <aside class="order-summary">
+            <span class="section-eyebrow">Summary</span>
+            <h2>Order Summary</h2>
 
-            ```html
-<h2>
-    Order Summary
-</h2>
+            {% if cart_items %}
+            <div class="summary-list">
+                {% for item in cart_items %}
+                <div class="summary-card">
+                    <div>
+                        <h3>{{ item.name }}</h3>
+                        <p>Price: {{ item.price }} &middot; Qty: {{ item.quantity }}</p>
+                    </div>
+                    <strong class="summary-subtotal">₹{{ item.subtotal }}</strong>
+                </div>
+                {% endfor %}
+            </div>
 
-{% for item in cart_items %}
-
-<div class="card"
-     style="margin-bottom:20px;">
-
-    <h3>
-        {{ item.name }}
-    </h3>
-
-    <p>
-        Price:
-        {{ item.price }}
-    </p>
-
-    <p>
-        Quantity:
-        {{ item.quantity }}
-    </p>
-
-    <p>
-        Subtotal:
-        ₹{{ item.subtotal }}
-    </p>
-
-</div>
-
-{% endfor %}
-
-<h2>
-    Total: ₹{{ total }}
-</h2>
-```
-
-
-        </div>
-
+            <div class="summary-total-row">
+                <span>Total</span>
+                <h2>₹{{ total }}</h2>
+            </div>
+            {% else %}
+            <div class="empty-state" style="margin-top: 20px;">
+                <h3>No items in cart</h3>
+                <p>Add products before placing an order.</p>
+                <a href="/products" class="primary-btn">Browse Products</a>
+            </div>
+            {% endif %}
+        </aside>
     </section>
+</main>
+
+{% include "_footer.html" %}
 
 </body>
 </html>

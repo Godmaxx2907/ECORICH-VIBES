@@ -1,54 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width,
-          initial-scale=1.0">
-
-    <title>Edit Product</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for(
-          'static',
-          filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-<section class="admin-form">
+{% include "_admin_navbar.html" %}
 
-    <h1>Edit Product</h1>
+<main>
+    <section class="admin-form">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/admin">Admin Products</a>
+            <span aria-hidden="true">/</span>
+            <span>Edit #{{ product.id }}</span>
+        </nav>
 
-    <form method="POST">
+        <h1>Edit Product</h1>
 
-        <input type="text"
-               name="name"
-               value="{{ product.name }}"
-               required>
+        <form method="POST" class="validated-form" novalidate>
+            <div class="form-field">
+                <label for="edit-name">Product Name</label>
+                <input id="edit-name" type="text" name="name" value="{{ product.name }}" required>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
 
-        <input type="text"
-               name="price"
-               value="{{ product.price }}"
-               required>
+            <div class="form-field">
+                <label for="edit-price">Price</label>
+                <input id="edit-price" type="text" name="price" value="{{ product.price }}" required>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
 
-        <input type="text"
-               name="category"
-               value="{{ product.category }}"
-               required>
+            <div class="form-field">
+                <label for="edit-category">Category</label>
+                <input id="edit-category" type="text" name="category" value="{{ product.category }}" required>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
 
-        <textarea
-            name="description"
-            required>{{ product.description }}</textarea>
+            <div class="form-field">
+                <label for="edit-description">Description</label>
+                <textarea id="edit-description" name="description" rows="4" required>{{ product.description }}</textarea>
+                <span class="field-error" aria-live="polite"></span>
+            </div>
 
-        <button type="submit">
-            Update Product
-        </button>
-
-    </form>
-
-</section>
+            <button type="submit">Update Product</button>
+        </form>
+    </section>
+</main>
 
 </body>
 </html>

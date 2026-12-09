@@ -1,68 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ product.name }}</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static',
-          filename='css/style.css') }}">
+    <title>{{ product.name }} &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-    <nav class="navbar">
+{% include "_navbar.html" %}
 
-        <div class="logo">
-            ECORICH VIBES LLP
-        </div>
-
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-        </ul>
-
-    </nav>
+<main>
+    <section class="section" style="padding-bottom: 0;">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/products">Products</a>
+            <span aria-hidden="true">/</span>
+            <a href="/category/{{ product.category }}">{{ product.category }}</a>
+            <span aria-hidden="true">/</span>
+            <span>{{ product.name }}</span>
+        </nav>
+    </section>
 
     <section class="product-detail">
-
         <div class="product-image">
-
-            <img src="{{ url_for('static',
-            filename='images/products/' + product.image) }}">
-
+            <button type="button"
+                    class="product-zoom-trigger"
+                    data-lightbox-src="{{ url_for('static', filename='images/products/' + product.image) }}"
+                    data-lightbox-alt="{{ product.name }}"
+                    aria-label="Enlarge {{ product.name }} image">
+                <img src="{{ url_for('static', filename='images/products/' + product.image) }}"
+                     alt="{{ product.name }}">
+                <span class="zoom-hint">Click to enlarge</span>
+            </button>
         </div>
 
         <div class="product-info">
+            <span class="section-eyebrow">{{ product.category }}</span>
 
             <h1>{{ product.name }}</h1>
 
             <h2>{{ product.price }}</h2>
 
-            <p>{{ product.description }}</p>
+            <p class="product-description-full">{{ product.description }}</p>
 
-            <h4>Category: {{ product.category }}</h4>
+            <div class="product-meta-row">
+                <span class="product-meta-pill">Category: {{ product.category }}</span>
+                <span class="product-meta-pill">Direct WhatsApp Support</span>
+            </div>
 
-            <a href="/add-to-cart/{{ product.id }}">
+            <div class="product-detail-actions">
+                <a href="/add-to-cart/{{ product.id }}" class="buy-btn">
+                    Add To Cart
+                </a>
 
-    <button class="buy-btn">
-        Add To Cart
-    </button>
-
-</a>
-
-            <a href="https://wa.me/918806288082?text=Hello I want to order {{ product.name }}"
-               target="_blank">
-
-                <button class="whatsapp-btn">
+                <a href="https://wa.me/918806288082?text=Hello%20I%20want%20to%20order%20{{ product.name|urlencode }}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="whatsapp-btn">
                     Order On WhatsApp
-                </button>
-
-            </a>
-
+                </a>
+            </div>
         </div>
-
     </section>
+</main>
+
+<!-- Image Lightbox Modal -->
+<div class="lightbox-modal" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Product image preview" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-content">
+        <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close image preview">&times;</button>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+</div>
+
+{% include "_footer.html" %}
 
 </body>
 </html>

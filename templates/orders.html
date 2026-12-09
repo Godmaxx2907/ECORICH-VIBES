@@ -1,100 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width,
-          initial-scale=1.0">
-
-    <title>Orders</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for(
-          'static',
-          filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Orders &mdash; ECORICH VIBES LLP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
 
-<section class="section">
+{% include "_admin_navbar.html" %}
 
-    <h1 class="section-title">
-        Customer Orders
-    </h1>
+<main>
+    <section class="section">
+        <div class="section-header">
+            <span class="section-eyebrow">Admin Dashboard</span>
+            <h1 class="section-title">Customer Orders ({{ orders|length }})</h1>
+        </div>
 
-    {% for order in orders %}
+        {% if orders %}
+        <div class="grid">
+            {% for order in orders %}
+            <article class="order-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+                    <h2>Order #{{ order.id }}</h2>
+                    <span class="status-badge status-{{ order.status|lower }}">{{ order.status }}</span>
+                </div>
 
-    <div class="order-card">
+                <p><strong>Name:</strong> {{ order.customer_name }}</p>
+                <p><strong>Phone:</strong> {{ order.phone }}</p>
+                <p><strong>Address:</strong> {{ order.address }}</p>
+                <p><strong>Products:</strong> {{ order.products }}</p>
+                <p style="margin-top:8px;"><strong>Total:</strong> ₹{{ order.total }}</p>
 
-        <h2>
-            Order #{{ order.id }}
-        </h2>
-
-        <p>
-            <strong>Name:</strong>
-            {{ order.customer_name }}
-        </p>
-
-        <p>
-            <strong>Phone:</strong>
-            {{ order.phone }}
-        </p>
-
-        <p>
-            <strong>Address:</strong>
-            {{ order.address }}
-        </p>
-
-        <p>
-            <strong>Products:</strong>
-            {{ order.products }}
-        </p>
-
-        <p>
-            <strong>Total:</strong>
-            ₹{{ order.total }}
-        </p>
-
-        <p>
-            <strong>Status:</strong>
-            {{ order.status }}
-        </p>
-
-        <a href="/delete-order/{{ order.id }}">
-        <button>
-        Delete Order
-        </button>
-        </a>
-
-        <p>
-    <strong>Status:</strong>
-    {{ order.status }}
-</p>
-
-<a href="/update-order-status/{{ order.id }}/Pending">
-    <button>
-        Pending
-    </button>
-</a>
-
-<a href="/update-order-status/{{ order.id }}/Confirmed">
-    <button>
-        Confirmed
-    </button>
-</a>
-
-<a href="/update-order-status/{{ order.id }}/Delivered">
-    <button>
-        Delivered
-    </button>
-</a>
-
-    </div>
-
-    {% endfor %}
-
-</section>
+                <div class="admin-actions">
+                    <a href="/update-order-status/{{ order.id }}/Pending" class="admin-btn-sm">Pending</a>
+                    <a href="/update-order-status/{{ order.id }}/Confirmed" class="admin-btn-sm">Confirmed</a>
+                    <a href="/update-order-status/{{ order.id }}/Delivered" class="admin-btn-sm">Delivered</a>
+                    <a href="/delete-order/{{ order.id }}" class="admin-btn-sm admin-btn-danger">Delete Order</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <h3>No orders yet</h3>
+            <p>Customer WhatsApp checkout orders will appear here once submitted.</p>
+        </div>
+        {% endif %}
+    </section>
+</main>
 
 </body>
 </html>
