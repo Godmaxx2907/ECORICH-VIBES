@@ -137,22 +137,36 @@ select {
 }
 
 .navbar {
-    background: var(--color-surface-glass);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    position: relative;
+    z-index: 1001;
+    background: transparent;
     border-bottom: 1px solid var(--color-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
     padding: 14px clamp(16px, 4vw, 56px);
-    transition: box-shadow var(--transition-base), background-color var(--transition-base), border-color var(--transition-base);
+    transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: -1;
+    transition: background-color var(--transition-base);
 }
 
 .navbar.scrolled {
-    background: rgba(255, 255, 255, 0.96);
     box-shadow: var(--shadow-sm);
     border-bottom-color: rgba(22, 101, 52, 0.14);
+}
+
+.navbar.scrolled::before {
+    background: rgba(255, 255, 255, 0.96);
 }
 
 .logo {
@@ -329,7 +343,7 @@ select {
 
     .nav-links {
         position: fixed;
-        top: 65px;
+        top: 76px;
         right: 16px;
         left: 16px;
         flex-direction: column;
