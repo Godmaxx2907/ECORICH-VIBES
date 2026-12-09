@@ -1,0 +1,57 @@
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <a href="/" class="footer-logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                </span>
+                <span>ECORICH VIBES LLP</span>
+            </a>
+            <p class="footer-desc">
+                Modern agricultural equipment, smart farming technology, Sonalika implements, and sustainable FPO solutions for farmers.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">All Products</a></li>
+                <li><a href="/cart">Shopping Cart</a></li>
+                <li><a href="/sonalika-implements">Sonalika Implements</a></li>
+                <li><a href="/fpo-products">FPO Products</a></li>
+                <li><a href="/training-consultancy">Training &amp; Consultancy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="/category/Equipment">Equipment</a></li>
+                <li><a href="/category/Smart Technology">Smart Technology</a></li>
+                <li><a href="{{ url_for('category_page', category_name='LAND PREPARATION') }}">Land Preparation</a></li>
+                <li><a href="{{ url_for('category_page', category_name='SOWING & PLANTING') }}">Sowing &amp; Planting</a></li>
+                <li><a href="{{ url_for('category_page', category_name='POST HARVEST') }}">Post Harvest</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <ul>
+                <li>Malkapur, Maharashtra</li>
+                <li><a href="tel:+918806288082">+91 8806288082</a></li>
+                <li><a href="mailto:support@ecorich.co.in">support@ecorich.co.in</a></li>
+                <li><a href="https://wa.me/918806288082" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></li>
+                <li><a href="https://www.facebook.com/naphade.ashish/" target="_blank" rel="noopener noreferrer">Facebook &middot; Ashish Naphade</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 ECORICH VIBES LLP. All rights reserved.</p>
+        <p><a href="/admin-login" class="footer-admin-link">Admin Portal</a></p>
+    </div>
+</footer>
